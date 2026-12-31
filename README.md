@@ -27,8 +27,7 @@ The local Vite+ CLI is installed with the project. Use `vp run dev`,
 `vp run build`, `vp lint`, and `vp outdated` when the global CLI is installed;
 otherwise, run the local outdated check with `bun run vp outdated`.
 
-Set `PUBLIC_GOATCOUNTER_CODE` to enable GoatCounter analytics. Local image assets
-are optimized into responsive WebP variants by Astro's built-in image service.
+Local image assets are optimized into responsive WebP variants by Astro's built-in image service.
 Astro prerenders the home, content index, project, blog, contact, miscellaneous,
 and not-found pages to `dist/`, ready to deploy as the Cloudflare Pages output
 directory.

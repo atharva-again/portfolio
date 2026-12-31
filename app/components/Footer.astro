@@ -2,7 +2,6 @@
 import { ATHARVA_ASCII_ART } from "../lib/ascii";
 import { CONTACT } from "../lib/contact";
 import Socials from "./Socials.astro";
-import VisitorCount from "./VisitorCount.astro";
 
 const year = new Date().getFullYear();
 ---
@@ -29,7 +28,6 @@ const year = new Date().getFullYear();
 			<h4 class="footer-heading">Connect</h4>
 			<Socials links={CONTACT} forceEmailPlacement />
 			<div class="footer-details">
-				<VisitorCount />
 				<div>© {year} Atharva Verma</div>
 			</div>
 		</div>
