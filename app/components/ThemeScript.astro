@@ -22,7 +22,7 @@
 			root.dataset.theme = theme;
 			document
 				.querySelector('meta[name="theme-color"]')
-				?.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
+				?.setAttribute("content", theme === "dark" ? "#000000" : "#f5f2eb");
 			for (const input of document.querySelectorAll("[data-theme-option]")) {
 				input.checked = input.value === choice;
 			}

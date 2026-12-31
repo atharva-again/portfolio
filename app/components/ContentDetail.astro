@@ -104,7 +104,7 @@ const title = entry.data.title;
 
 	.detail-title {
 		margin: 1.5rem 0 0;
-		color: #18181b;
+		color: var(--foreground);
 		font-size: 2.25rem;
 		line-height: 1.111111;
 		letter-spacing: -0.025em;
@@ -156,14 +156,14 @@ const title = entry.data.title;
 	}
 
 	.mdx-content {
-		color: #27272a;
+		color: var(--foreground);
 		font-size: 1.125rem;
 		line-height: 1.75;
 	}
 
 	.mdx-content :is(h1, h2, h3, h4, h5, h6) {
 		margin-top: 2.5rem;
-		color: #18181b;
+		color: var(--foreground);
 		font-weight: 600;
 		letter-spacing: -0.025em;
 		line-height: 1.25;
@@ -269,6 +269,11 @@ const title = entry.data.title;
 			font-size: 3rem;
 			line-height: 1;
 		}
+	}
+
+	/* The highlighter sets a near-black background inline; warm it up on the paper page. */
+	:root[data-theme="light"] .mdx-content pre {
+		background: #3a3630 !important;
 	}
 
 	:where([data-theme="dark"]) .detail-title,

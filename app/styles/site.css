@@ -1,6 +1,6 @@
 .page-main {
   min-height: 100vh;
-  background: #fff;
+  background: var(--background);
 }
 
 :where([data-theme="dark"]) .page-main {
