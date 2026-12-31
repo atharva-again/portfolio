@@ -6,11 +6,20 @@ import GitHubHeatmap from "../components/GitHubHeatmap.astro";
 import Socials from "../components/Socials.astro";
 import { CONTACT } from "../lib/contact";
 import { getBlogs, getProjects, linkTarget } from "../lib/content";
-import { sendkit, spiritualPodcast } from "../content/assets/images";
+import { rentdawgHero, sendkit, spiritualPodcast } from "../content/assets/images";
 
 const [projects, blogs] = await Promise.all([getProjects(), getBlogs()]);
 const featuredBlogs = blogs.filter((blog) => blog.data.featured);
 const work = [
+	{
+		role: "Founder",
+		company: "rentdawg",
+		href: "https://rentdawg.com",
+		image: rentdawgHero,
+		dates: "Dec 2026 - Present",
+		description:
+			"Building a rental site for finding rooms, flatmates, and entire flats in Indian cities. Live, with 3 paying users so far.",
+	},
 	{
 		role: "Product Eng Intern",
 		company: "SendKit",
