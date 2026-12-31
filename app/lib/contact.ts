@@ -14,6 +14,11 @@ export const CONTACT = {
     title: "X",
     description: "For my random thoughts and projects, tech or otherwise.",
   },
+  instagram: {
+    url: "https://www.instagram.com/atharva_again",
+    title: "Instagram",
+    description: "For the side of me that isn't on GitHub.",
+  },
   medium: {
     url: "https://dub.sh/atharva-medium",
     title: "Medium",

@@ -21,6 +21,7 @@ export { default as fsemend3 } from "./fsemend-3.png";
 export { default as fsemendHero } from "./fsemend-hero.png";
 export { default as githubHero } from "./github-hero.png";
 export { default as indicAsrQuantHero } from "./indic-asr-quant-hero.png";
+export { default as instagramHero } from "./instagram-hero.png";
 export { default as linkedinHero } from "./linkedin-hero.png";
 export { default as metakipHero } from "./metakip-hero.png";
 export { default as mediumHero } from "./medium-hero.png";
