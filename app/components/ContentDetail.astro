@@ -271,14 +271,12 @@ const title = entry.data.title;
 		}
 	}
 
-	@media (prefers-color-scheme: dark) {
-		.detail-title,
-		.mdx-content :is(h1, h2, h3, h4, h5, h6) {
-			color: #f4f4f5;
-		}
+	:where([data-theme="dark"]) .detail-title,
+	:where([data-theme="dark"]) .mdx-content :is(h1, h2, h3, h4, h5, h6) {
+		color: #f4f4f5;
+	}
 
-		.mdx-content {
-			color: #e4e4e7;
-		}
+	:where([data-theme="dark"]) .mdx-content {
+		color: #e4e4e7;
 	}
 </style>

@@ -1,0 +1,55 @@
+---
+// Inline in <head> so the saved theme applies before the first paint.
+---
+
+<script is:inline>
+	(() => {
+		const KEY = "theme";
+		const root = document.documentElement;
+		const systemDark = matchMedia("(prefers-color-scheme: dark)");
+		let choice = "system";
+
+		const read = () => {
+			try {
+				const saved = localStorage.getItem(KEY);
+				choice = saved === "light" || saved === "dark" ? saved : "system";
+			} catch {
+				// Storage can be blocked; keep the choice for this page only.
+			}
+		};
+		const apply = () => {
+			const theme = choice === "system" ? (systemDark.matches ? "dark" : "light") : choice;
+			root.dataset.theme = theme;
+			document
+				.querySelector('meta[name="theme-color"]')
+				?.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
+			for (const input of document.querySelectorAll("[data-theme-option]")) {
+				input.checked = input.value === choice;
+			}
+		};
+		const sync = () => {
+			read();
+			apply();
+		};
+
+		sync();
+		document.addEventListener("DOMContentLoaded", apply);
+		systemDark.addEventListener("change", apply);
+		// Pick up changes made in other tabs, or before going back to a cached page.
+		window.addEventListener("storage", sync);
+		window.addEventListener("pageshow", (event) => {
+			if (event.persisted) sync();
+		});
+		document.addEventListener("change", (event) => {
+			if (!event.target.matches?.("[data-theme-option]")) return;
+			choice = event.target.value;
+			try {
+				if (choice === "system") localStorage.removeItem(KEY);
+				else localStorage.setItem(KEY, choice);
+			} catch {
+				// See read.
+			}
+			apply();
+		});
+	})();
+</script>

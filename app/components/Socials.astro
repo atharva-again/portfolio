@@ -242,22 +242,20 @@ const previewImages: Partial<Record<ContactPlatform, ImageSource>> = {
 		height: 14px;
 	}
 
-	@media (prefers-color-scheme: dark) {
-		.social-link {
-			color: #f4f4f5;
-		}
+	:global(:where([data-theme="dark"])) .social-link {
+		color: #f4f4f5;
+	}
 
-		.social-preview-description,
-		.social-preview-email {
-			color: #d4d4d8;
-		}
+	:global(:where([data-theme="dark"])) .social-preview-description,
+	:global(:where([data-theme="dark"])) .social-preview-email {
+		color: #d4d4d8;
+	}
 
-		.social-preview-copy {
-			color: #e4e4e7;
-		}
+	:global(:where([data-theme="dark"])) .social-preview-copy {
+		color: #e4e4e7;
+	}
 
-		.social-preview-copy:hover {
-			background: #27272a;
-		}
+	:global(:where([data-theme="dark"])) .social-preview-copy:hover {
+		background: #27272a;
 	}
 </style>

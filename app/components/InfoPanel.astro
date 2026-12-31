@@ -140,19 +140,17 @@ const { entry, headings, variant } = Astro.props;
 		}
 	}
 
-	@media (prefers-color-scheme: dark) {
-		.info-panel {
-			background: rgb(24 24 27 / 50%);
-		}
+	:global(:where([data-theme="dark"])) .info-panel {
+		background: rgb(24 24 27 / 50%);
+	}
 
-		/* Floats over the article, so it must be opaque. */
-		.info-panel-floating {
-			background: #18181b;
-		}
+	/* Floats over the article, so it must be opaque. */
+	:global(:where([data-theme="dark"])) .info-panel-floating {
+		background: #18181b;
+	}
 
-		.info-panel-toggle {
-			border-color: rgb(63 63 70 / 50%);
-			background: rgb(39 39 42 / 60%);
-		}
+	:global(:where([data-theme="dark"])) .info-panel-toggle {
+		border-color: rgb(63 63 70 / 50%);
+		background: rgb(39 39 42 / 60%);
 	}
 </style>

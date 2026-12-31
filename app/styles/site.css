@@ -3,10 +3,8 @@
   background: #fff;
 }
 
-@media (prefers-color-scheme: dark) {
-  .page-main {
-    background: #000;
-  }
+:where([data-theme="dark"]) .page-main {
+  background: #000;
 }
 
 .page-container {

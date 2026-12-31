@@ -6,6 +6,7 @@ import BackToTop from "../components/BackToTop.astro";
 import Dock from "../components/Dock.astro";
 import Footer from "../components/Footer.astro";
 import PageTransitions from "../components/PageTransitions.astro";
+import ThemeScript from "../components/ThemeScript.astro";
 
 type Props = {
 	metadata: PageMetadata;
@@ -22,6 +23,7 @@ const resolved = await resolvePageMetadata(metadata);
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<PageTransitions />
 		<meta name="theme-color" content="#ffffff" />
+		<ThemeScript />
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />

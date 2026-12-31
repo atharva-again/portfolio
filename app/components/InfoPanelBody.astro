@@ -139,14 +139,12 @@ const { links = [], date } = entry.data;
 		color: var(--foreground);
 	}
 
-	@media (prefers-color-scheme: dark) {
-		.info-value {
-			color: #f4f4f5;
-		}
+	:global(:where([data-theme="dark"])) .info-value {
+		color: #f4f4f5;
+	}
 
-		.info-section-title,
-		.toc-title {
-			color: #a1a1aa;
-		}
+	:global(:where([data-theme="dark"])) .info-section-title,
+	:global(:where([data-theme="dark"])) .toc-title {
+		color: #a1a1aa;
 	}
 </style>

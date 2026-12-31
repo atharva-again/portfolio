@@ -2,6 +2,7 @@
 import { ATHARVA_ASCII_ART } from "../lib/ascii";
 import { CONTACT } from "../lib/contact";
 import Socials from "./Socials.astro";
+import ThemeSwitcher from "./ThemeSwitcher.astro";
 
 const year = new Date().getFullYear();
 
@@ -17,6 +18,7 @@ const columns = Math.max(...art.map((line) => line.length));
 	<div class="footer-inner">
 		<div class="footer-controls">
 			<Socials links={CONTACT} forceEmailPlacement />
+			<ThemeSwitcher />
 		</div>
 		<div class="footer-ascii" aria-hidden="true" style={`--ascii-columns:${columns}`}>
 			<pre>{art.join("\n")}</pre>
@@ -74,5 +76,22 @@ const columns = Math.max(...art.map((line) => line.length));
 		color: var(--subtle);
 		font-size: 0.75rem;
 		line-height: 1.5;
+	}
+
+	@media (max-width: 479px) {
+		.footer-controls :global(.social-links) {
+			gap: 0;
+		}
+	}
+
+	/* Six icons and the theme switcher only just fit the smallest phones. */
+	@media (max-width: 359px) {
+		.footer-controls :global(.social-links) {
+			margin-left: -0.3125rem;
+		}
+
+		.footer-controls :global(.social-link) {
+			padding: 0.3125rem;
+		}
 	}
 </style>

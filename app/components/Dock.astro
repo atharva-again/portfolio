@@ -164,15 +164,13 @@ const current = dockIndex(path);
 		fill: currentColor;
 	}
 
-	@media (prefers-color-scheme: dark) {
-		.dock-surface {
-			background: rgb(20 20 22 / 72%);
-			box-shadow: 0 8px 28px rgb(0 0 0 / 50%);
-		}
+	:global(:where([data-theme="dark"])) .dock-surface {
+		background: rgb(20 20 22 / 72%);
+		box-shadow: 0 8px 28px rgb(0 0 0 / 50%);
+	}
 
-		.dock-highlight {
-			background: rgb(255 255 255 / 14%);
-		}
+	:global(:where([data-theme="dark"])) .dock-highlight {
+		background: rgb(255 255 255 / 14%);
 	}
 
 	@media (max-width: 479px) {

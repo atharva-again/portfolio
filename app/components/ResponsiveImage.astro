@@ -152,9 +152,7 @@ const optimized = asset
 		}
 	}
 
-	@media (prefers-color-scheme: dark) {
-		.image-loading-skeleton {
-			background: #27272a;
-		}
+	:where([data-theme="dark"]) .image-loading-skeleton {
+		background: #27272a;
 	}
 </style>
