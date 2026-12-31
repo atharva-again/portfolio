@@ -1,0 +1,202 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ImageLightbox from "../components/ImageLightbox.astro";
+import ResponsiveImage from "../components/ResponsiveImage.astro";
+import { CONTACT } from "../lib/contact";
+import { exhibitions } from "../lib/photos";
+
+const metadata = {
+	path: "/photos",
+	title: "Photos - Atharva Verma",
+	description: "Photos by Atharva Verma",
+	image: exhibitions[0]?.photos[0]?.image,
+	openGraphType: "website" as const,
+};
+---
+
+<BaseLayout metadata={metadata}>
+	<main class="page-main">
+		<div class="page-container photos-container">
+			<header class="page-header">
+				<h1 class="page-title">Photos</h1>
+				<p class="page-description">
+					I'm on Instagram too:{" "}
+					<a class="instagram" href={CONTACT.instagram.url} target="_blank" rel="noopener noreferrer">@atharva_again</a>
+				</p>
+			</header>
+			{exhibitions.length === 0 && <p class="page-description">Nothing here yet.</p>}
+			{exhibitions.map(({ id, title, date, location, about, photos }, exhibitionIndex) => (
+				<section class="exhibition" aria-labelledby={title ? id : undefined}>
+					<div class="wall-text">
+						{title && <h2 id={id}>{title}</h2>}
+						{about && <p class="about">{about}</p>}
+						{location && <p>Location: {location}</p>}
+						{date && <p>{date}</p>}
+						<p>{photos.length} {photos.length === 1 ? "photo" : "photos"}</p>
+					</div>
+					<div class="wall">
+						{photos.map(({ image, caption, note }, index) => {
+							const name = caption ?? [title, index + 1].filter(Boolean).join(", photo ");
+							return (
+								<figure>
+									<button
+										type="button"
+										data-lightbox-trigger
+										aria-label={`Enlarge: ${name}`}
+										class="frame"
+									>
+										<span class="print" style={`aspect-ratio:${image.width}/${image.height}`}>
+											<ResponsiveImage
+												src={image}
+												alt={name}
+												fill
+												loadingIndicator
+												priority={exhibitionIndex === 0 && index === 0}
+												maxWidth={1920}
+												sizes="(min-width: 1024px) 24rem, (min-width: 640px) 45vw, 90vw"
+												class="image-cover"
+											/>
+										</span>
+									</button>
+									<figcaption>
+										<span>{index + 1}</span>
+										{caption}
+										{note && <p class="note" set:html={note} />}
+									</figcaption>
+								</figure>
+							);
+						})}
+					</div>
+				</section>
+			))}
+		</div>
+	</main>
+	<ImageLightbox />
+</BaseLayout>
+
+<style>
+	.photos-container {
+		max-width: 72rem;
+	}
+
+	.instagram {
+		color: var(--foreground);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.exhibition + .exhibition {
+		margin-top: 6rem;
+		padding-top: 4rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.wall-text h2 {
+		margin: 0 0 0.75rem;
+		font-size: 1.75rem;
+		font-weight: 600;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+	}
+
+	.wall-text p {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.875rem;
+		line-height: 1.6;
+	}
+
+	.wall-text .about {
+		max-width: 32rem;
+		margin-bottom: 0.75rem;
+		text-wrap: pretty;
+	}
+
+	.wall {
+		display: grid;
+		margin-top: 2rem;
+		align-items: center;
+		gap: 3rem;
+	}
+
+	.wall figure {
+		margin: 0;
+	}
+
+	.frame {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		border-radius: 1px;
+		background: none;
+		box-shadow:
+			0 1px 2px rgb(0 0 0 / 14%),
+			0 10px 24px rgb(0 0 0 / 12%);
+		cursor: zoom-in;
+	}
+
+	.frame:focus-visible {
+		outline: 2px solid var(--foreground);
+		outline-offset: 4px;
+	}
+
+	.print {
+		position: relative;
+		display: block;
+		overflow: hidden;
+	}
+
+	.wall figcaption {
+		margin-top: 1rem;
+		color: var(--muted);
+		font-size: 0.75rem;
+		line-height: 1.5;
+	}
+
+	.wall figcaption span {
+		margin-right: 0.375rem;
+		color: var(--subtle);
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Notes differ in length, so line the photos up by their top edge instead. */
+	.wall:has(.note) {
+		align-items: start;
+	}
+
+	.note {
+		max-width: 32rem;
+		margin: 0.5rem 0 0;
+		font-size: 0.875rem;
+		line-height: 1.6;
+		text-wrap: pretty;
+	}
+
+	@media (min-width: 640px) {
+		.wall {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 4rem 3rem;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.wall {
+			margin-top: 0;
+		}
+
+		.exhibition {
+			display: grid;
+			grid-template-columns: 13rem minmax(0, 1fr);
+			gap: 4rem;
+		}
+
+		/* The wall text stays beside you as you walk past the photos. */
+		.wall-text {
+			position: sticky;
+			top: 2rem;
+			align-self: start;
+		}
+	}
+</style>

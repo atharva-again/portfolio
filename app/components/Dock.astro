@@ -1,0 +1,199 @@
+---
+import { DOCK_ITEMS, dockIndex } from "../lib/dock";
+
+const path = Astro.url.pathname.replace(/(?:\.html|\/)+$/, "") || "/";
+const current = dockIndex(path);
+---
+
+<nav
+	data-dock
+	data-current={current}
+	aria-label="Primary"
+	class="dock"
+	style={`--dock-count:${DOCK_ITEMS.length};--dock-position:${Math.max(current, 0)}`}
+>
+	<div class="dock-surface"></div>
+	<div class="dock-track" aria-hidden="true">
+		<div data-dock-highlight class="dock-highlight"></div>
+	</div>
+	<ul data-dock-list class="dock-items">
+		{
+			DOCK_ITEMS.map(({ href, label, icon }, index) => (
+				<li>
+					<a
+						href={href}
+						data-dock-item
+						draggable="false"
+						class="dock-item"
+						aria-current={index === current ? (path === href ? "page" : "true") : undefined}
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d={icon} />
+						</svg>
+						<span>{label}</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>
+
+<script>
+	import "../scripts/dock";
+</script>
+
+<style>
+	.dock {
+		--dock-padding: 0.375rem;
+		position: fixed;
+		bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+		left: 50%;
+		z-index: 30;
+		width: min(calc(var(--dock-count) * 7rem), calc(100vw - 2rem));
+		height: 3.5rem;
+		padding: var(--dock-padding);
+		transform: translateX(-50%);
+		transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+		touch-action: none;
+		user-select: none;
+		-webkit-user-select: none;
+		-webkit-touch-callout: none;
+	}
+
+	.dock[data-sliding] {
+		transform: translateX(-50%) translateY(-0.25rem) scale(1.04);
+		cursor: grabbing;
+	}
+
+	.dock-surface {
+		position: absolute;
+		inset: 0;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: rgb(250 248 243 / 78%);
+		backdrop-filter: blur(16px) saturate(170%);
+		box-shadow:
+			0 1px 2px rgb(0 0 0 / 6%),
+			0 8px 28px rgb(0 0 0 / 12%);
+		view-transition-name: dock-surface;
+	}
+
+	.dock-track {
+		position: absolute;
+		inset: var(--dock-padding);
+		pointer-events: none;
+	}
+
+	.dock-highlight {
+		width: calc(100% / var(--dock-count));
+		height: 100%;
+		border-radius: 999px;
+		background: rgb(0 0 0 / 9%);
+		transform: translateX(calc(var(--dock-position) * 100%))
+			scale(var(--dock-stretch-x, 1), var(--dock-stretch-y, 1));
+		transition: opacity 160ms ease;
+		view-transition-name: dock-highlight;
+	}
+
+	.dock[data-current="-1"]:not([data-active]) .dock-highlight {
+		opacity: 0;
+	}
+
+	.dock-items {
+		position: relative;
+		display: grid;
+		height: 100%;
+		margin: 0;
+		padding: 0;
+		grid-template-columns: repeat(var(--dock-count), minmax(0, 1fr));
+		list-style: none;
+		view-transition-name: dock-items;
+	}
+
+	.dock-item {
+		display: flex;
+		height: 100%;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4rem;
+		border-radius: 999px;
+		color: var(--muted);
+		font-size: 0.875rem;
+		font-weight: 500;
+		line-height: 1;
+		transform: scale(calc(1 + var(--dock-near, 0) * 0.14));
+		transition: color 160ms ease;
+	}
+
+	.dock:not([data-sliding]) .dock-item {
+		transition:
+			color 160ms ease,
+			transform 300ms ease;
+	}
+
+	.dock-item:focus-visible {
+		outline: 2px solid var(--foreground);
+		outline-offset: -2px;
+	}
+
+	.dock-item svg {
+		width: 1.125rem;
+		height: 1.125rem;
+		flex: none;
+		fill: transparent;
+		fill-rule: evenodd;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		transition: fill 160ms ease;
+	}
+
+	.dock[data-sliding] .dock-item {
+		cursor: grabbing;
+	}
+
+	.dock-item:hover,
+	.dock:not([data-active]) .dock-item[aria-current],
+	.dock-item[data-over] {
+		color: var(--hover-solid);
+	}
+
+	.dock:not([data-active]) .dock-item[aria-current] svg,
+	.dock-item[data-over] svg {
+		fill: currentColor;
+	}
+
+	:global(:where([data-theme="dark"])) .dock-surface {
+		background: rgb(20 20 22 / 72%);
+		box-shadow: 0 8px 28px rgb(0 0 0 / 50%);
+	}
+
+	:global(:where([data-theme="dark"])) .dock-highlight {
+		background: rgb(255 255 255 / 14%);
+	}
+
+	@media (max-width: 479px) {
+		.dock-item {
+			flex-direction: column;
+			gap: 0.25rem;
+			font-size: 0.6875rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.dock[data-sliding] {
+			transform: translateX(-50%);
+		}
+
+		.dock-item {
+			transform: none;
+		}
+	}
+
+	@media print {
+		.dock {
+			display: none;
+		}
+	}
+</style>

@@ -41,7 +41,7 @@ const optimized = asset
 			src: asset,
 			widths: optimizedWidths,
 			format: "webp",
-			quality: 85,
+			quality: 80,
 		})
 	: undefined;
 ---
@@ -95,12 +95,21 @@ const optimized = asset
 		object-fit: contain;
 	}
 
+	.image-aspect-wide {
+		aspect-ratio: 5 / 2;
+	}
+
+	.image-crop-wide > img {
+		object-fit: cover;
+		object-position: 65% 50%;
+	}
+
 	.image-loading-skeleton {
 		position: absolute;
 		inset: 0;
 		z-index: 1;
 		border-radius: 0.5rem;
-		background: #e4e4e7;
+		background: var(--border);
 		animation: image-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 	}
 
@@ -143,9 +152,7 @@ const optimized = asset
 		}
 	}
 
-	@media (prefers-color-scheme: dark) {
-		.image-loading-skeleton {
-			background: #27272a;
-		}
+	:where([data-theme="dark"]) .image-loading-skeleton {
+		background: #27272a;
 	}
 </style>

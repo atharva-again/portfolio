@@ -5,11 +5,39 @@ import FeaturedContent from "../components/FeaturedContent.astro";
 import GitHubHeatmap from "../components/GitHubHeatmap.astro";
 import Socials from "../components/Socials.astro";
 import { CONTACT } from "../lib/contact";
-import { getBlogs, getProjects } from "../lib/content";
-import { sendkit } from "../content/assets/images";
+import { getBlogs, getProjects, linkTarget } from "../lib/content";
+import { rentdawgHero, sendkit, spiritualPodcast } from "../content/assets/images";
 
 const [projects, blogs] = await Promise.all([getProjects(), getBlogs()]);
 const featuredBlogs = blogs.filter((blog) => blog.data.featured);
+const work = [
+	{
+		role: "Founder",
+		company: "rentdawg",
+		href: "https://rentdawg.com",
+		image: rentdawgHero,
+		dates: "Dec 2026 - Present",
+		description:
+			"Building a rental site for finding rooms, flatmates, and entire flats in Indian cities. Live, with 3 paying users so far.",
+	},
+	{
+		role: "Product Eng Intern",
+		company: "SendKit",
+		href: "https://sendkit.ai",
+		image: sendkit,
+		dates: "Jun 2026 - Sep 2026",
+		description:
+			"Built out the internal admin console, expanded the API and MCP for agent-driven campaigns, and made failures easier to debug with self-hosted SigNoz. Also added GIFs and templates to campaign sequences.",
+	},
+	{
+		role: "React Native & Backend Engineer",
+		company: "Freelance",
+		image: spiritualPodcast,
+		dates: "Jan 2026 - Mar 2026",
+		description:
+			"Built a mobile app that generates spiritual podcasts with text, narration, and images. Handled the long-running generation in the background, with a Python API and Supabase storage behind it.",
+	},
+];
 const metadata = {
 	path: "/",
 	title: "Atharva Verma | Software Engineer",
@@ -42,38 +70,35 @@ const metadata = {
 				<div class="section-heading">
 					<h2 class="work-heading">work work work work work work</h2>
 				</div>
-				<a
-					href="https://sendkit.ai"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="work-link"
-				>
-					<div class="work-image">
-						<ResponsiveImage
-							src={sendkit}
-							alt="SendKit"
-							fill
-							sizes="(min-width: 768px) 6rem, 100vw"
-							class="image-cover"
-						/>
-					</div>
-					<div class="work-copy">
-						<div class="work-copy-heading">
-							<span>
-								Product Eng Intern, <b>SendKit</b>
-							</span>
-							<span class="work-date">
-								Jun 2026 - Sep 2026
-							</span>
-						</div>
-						<p>
-							Built product observability with self-hosted SigNoz while improving
-							the experience for people through dark mode, responsive mobile
-							support, and user-requested features—and for AI agents through MCP
-							tools and more capable APIs.
-						</p>
-					</div>
-				</a>
+				<div class="work-list">
+					{work.map((job) => {
+						const Row = job.href ? "a" : "div";
+						return (
+						<Row {...(job.href && linkTarget(job.href))} href={job.href} class="work-link">
+							{job.image && (
+								<div class="work-image">
+									<ResponsiveImage
+										src={job.image}
+										alt={job.company}
+										fill
+										sizes="(min-width: 768px) 6rem, 100vw"
+										class="image-cover"
+									/>
+								</div>
+							)}
+							<div class="work-copy">
+								<div class="work-copy-heading">
+									<span>
+										{job.role}, <b>{job.company}</b>
+									</span>
+									<span class="work-date">{job.dates}</span>
+								</div>
+								<p>{job.description}</p>
+							</div>
+						</Row>
+						);
+					})}
+				</div>
 			</section>
 
 			<section class="home-section">
@@ -101,7 +126,7 @@ const metadata = {
 		width: 100%;
 		max-width: 56rem;
 		margin: auto;
-		padding: 4rem 1.5rem;
+		padding: var(--page-top) 1.5rem 4rem;
 	}
 
 	.home-intro {
@@ -175,6 +200,11 @@ const metadata = {
 		line-height: 1.333333;
 	}
 
+	.work-list {
+		display: grid;
+		gap: 2rem;
+	}
+
 	.work-link {
 		display: flex;
 		align-items: flex-start;
@@ -200,12 +230,13 @@ const metadata = {
 		display: flex;
 		align-items: baseline;
 		justify-content: space-between;
-		gap: 1rem;
+		flex-wrap: wrap;
+		gap: 0 1rem;
 		font-size: 1.125rem;
 		line-height: 1.555556;
 	}
 
-	.work-link:hover .work-copy-heading > span:first-child {
+	a.work-link:hover .work-copy-heading > span:first-child {
 		color: var(--hover-muted);
 	}
 

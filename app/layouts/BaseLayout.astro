@@ -3,15 +3,17 @@ import "../globals.css";
 import "../styles/site.css";
 import { resolvePageMetadata, type PageMetadata } from "../lib/metadata";
 import BackToTop from "../components/BackToTop.astro";
+import Dock from "../components/Dock.astro";
 import Footer from "../components/Footer.astro";
-import Navbar from "../components/Navbar.astro";
+import PageTransitions from "../components/PageTransitions.astro";
+import ThemeScript from "../components/ThemeScript.astro";
 
 type Props = {
 	metadata: PageMetadata;
 };
 
 const { metadata } = Astro.props;
-const resolved = resolvePageMetadata(metadata);
+const resolved = await resolvePageMetadata(metadata);
 ---
 
 <!doctype html>
@@ -19,7 +21,12 @@ const resolved = resolvePageMetadata(metadata);
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="theme-color" content="#ffffff" />
+		<PageTransitions />
+		<meta name="theme-color" content="#f5f2eb" />
+		<ThemeScript />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<title>{resolved.title}</title>
 		{
 			resolved.meta.map(({ attribute, key, content }) => (
@@ -29,13 +36,22 @@ const resolved = resolvePageMetadata(metadata);
 		{resolved.canonical && <link rel="canonical" href={resolved.canonical} />}
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+		{/* Only code and the footer art use this font, so it must not hold up the page. */}
 		<link
 			href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
 			rel="stylesheet"
+			media="print"
+			onload="this.media='all'"
 		/>
+		<noscript>
+			<link
+				href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
+				rel="stylesheet"
+			/>
+		</noscript>
 	</head>
 	<body>
-		<Navbar />
+		<Dock />
 		<slot />
 		<Footer />
 		<BackToTop />

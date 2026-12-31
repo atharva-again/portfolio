@@ -1,29 +1,26 @@
 ---
-import type { ContentEntry, Heading } from "../lib/content";
+import type { Blog, Heading } from "../lib/content";
 import { imageAspectClass } from "../lib/image";
 import ImageLightbox from "./ImageLightbox.astro";
 import InfoPanel from "./InfoPanel.astro";
 import ResponsiveImage from "./ResponsiveImage.astro";
 
 type Props = {
-	entry: ContentEntry;
+	entry: Blog;
 	headings: Heading[];
 };
 
 const { entry, headings } = Astro.props;
-const isProject = entry.collection === "projects";
 const title = entry.data.title;
-const backHref = isProject ? "/projects" : "/blogs";
-const backLabel = isProject ? "Back to projects" : "Back to blogs";
 ---
 
 <main class="page-main">
 	<div class="detail-container">
 		<header class="detail-header">
 			<a
-				href={backHref}
+				href="/blogs"
 				class="back-link"
-			>← {backLabel}</a>
+			>← Back to blogs</a>
 			<h1 class="detail-title">
 				{title}
 			</h1>
@@ -87,7 +84,7 @@ const backLabel = isProject ? "Back to projects" : "Back to blogs";
 		width: 100%;
 		max-width: 72rem;
 		margin: auto;
-		padding: 6rem 1.5rem;
+		padding: var(--page-top) 1.5rem 6rem;
 	}
 
 	.detail-header {
@@ -107,7 +104,7 @@ const backLabel = isProject ? "Back to projects" : "Back to blogs";
 
 	.detail-title {
 		margin: 1.5rem 0 0;
-		color: #18181b;
+		color: var(--foreground);
 		font-size: 2.25rem;
 		line-height: 1.111111;
 		letter-spacing: -0.025em;
@@ -126,7 +123,7 @@ const backLabel = isProject ? "Back to projects" : "Back to blogs";
 
 	.detail-sidebar {
 		position: sticky;
-		top: 6rem;
+		top: 2rem;
 		align-self: start;
 		grid-column: span 1;
 	}
@@ -159,19 +156,19 @@ const backLabel = isProject ? "Back to projects" : "Back to blogs";
 	}
 
 	.mdx-content {
-		color: #27272a;
+		color: var(--foreground);
 		font-size: 1.125rem;
 		line-height: 1.75;
 	}
 
 	.mdx-content :is(h1, h2, h3, h4, h5, h6) {
 		margin-top: 2.5rem;
-		color: #18181b;
+		color: var(--foreground);
 		font-weight: 600;
 		letter-spacing: -0.025em;
 		line-height: 1.25;
 		overflow-wrap: anywhere;
-		scroll-margin-top: 6.25rem;
+		scroll-margin-top: 2rem;
 	}
 
 	.mdx-content h1 {
@@ -274,14 +271,17 @@ const backLabel = isProject ? "Back to projects" : "Back to blogs";
 		}
 	}
 
-	@media (prefers-color-scheme: dark) {
-		.detail-title,
-		.mdx-content :is(h1, h2, h3, h4, h5, h6) {
-			color: #f4f4f5;
-		}
+	/* The highlighter sets a near-black background inline; warm it up on the paper page. */
+	:root[data-theme="light"] .mdx-content pre {
+		background: #3a3630 !important;
+	}
 
-		.mdx-content {
-			color: #e4e4e7;
-		}
+	:where([data-theme="dark"]) .detail-title,
+	:where([data-theme="dark"]) .mdx-content :is(h1, h2, h3, h4, h5, h6) {
+		color: #f4f4f5;
+	}
+
+	:where([data-theme="dark"]) .mdx-content {
+		color: #e4e4e7;
 	}
 </style>

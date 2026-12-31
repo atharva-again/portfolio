@@ -89,10 +89,10 @@ const levels: (0 | 1 | 2 | 3 | 4)[] = [0, 1, 2, 3, 4];
 
 <style>
 	.github-section {
-		--github-calendar-fg: #1f2328;
-		--github-calendar-muted: #656d76;
-		--github-calendar-border: #d1d9e0;
-		--github-level-0: #ebedf0;
+		--github-calendar-fg: var(--foreground);
+		--github-calendar-muted: var(--muted);
+		--github-calendar-border: var(--border);
+		--github-level-0: #e6e0d4;
 		--github-level-1: #9be9a8;
 		--github-level-2: #40c463;
 		--github-level-3: #30a14e;
@@ -237,16 +237,14 @@ const levels: (0 | 1 | 2 | 3 | 4)[] = [0, 1, 2, 3, 4];
 		margin-inline: 0.25rem;
 	}
 
-	@media (prefers-color-scheme: dark) {
-		.github-section {
-			--github-calendar-fg: #e6edf3;
-			--github-calendar-muted: #9198a1;
-			--github-calendar-border: #30363d;
-			--github-level-0: #161b22;
-			--github-level-1: #0e4429;
-			--github-level-2: #006d32;
-			--github-level-3: #26a641;
-			--github-level-4: #39d353;
-		}
+	:global(:where([data-theme="dark"])) .github-section {
+		--github-calendar-fg: #e6edf3;
+		--github-calendar-muted: #9198a1;
+		--github-calendar-border: #30363d;
+		--github-level-0: #161b22;
+		--github-level-1: #0e4429;
+		--github-level-2: #006d32;
+		--github-level-3: #26a641;
+		--github-level-4: #39d353;
 	}
 </style>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<style>
+		rect { fill: #171717 }
+		@media (prefers-color-scheme: dark) { rect { fill: #ededed } }
+	</style>
+	<rect x="8" y="2" width="4" height="4" rx=".75"/>
+	<rect x="14" y="2" width="4" height="4" rx=".75"/>
+	<rect x="20" y="2" width="4" height="4" rx=".75"/>
+	<rect x="2" y="8" width="4" height="4" rx=".75"/>
+	<rect x="26" y="8" width="4" height="4" rx=".75"/>
+	<rect x="2" y="14" width="4" height="4" rx=".75"/>
+	<rect x="8" y="14" width="4" height="4" rx=".75"/>
+	<rect x="14" y="14" width="4" height="4" rx=".75"/>
+	<rect x="20" y="14" width="4" height="4" rx=".75"/>
+	<rect x="26" y="14" width="4" height="4" rx=".75"/>
+	<rect x="2" y="20" width="4" height="4" rx=".75"/>
+	<rect x="26" y="20" width="4" height="4" rx=".75"/>
+	<rect x="2" y="26" width="4" height="4" rx=".75"/>
+	<rect x="26" y="26" width="4" height="4" rx=".75"/>
+</svg>
