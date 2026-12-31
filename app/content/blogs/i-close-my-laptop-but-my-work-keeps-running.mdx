@@ -1,0 +1,79 @@
+---
+title: "i close my laptop, but my work keeps running"
+description: "How I run coding agents on an always-on VPS and check on them from my phone, using Tailscale, Herdr, Pi, Termius, and Telegram."
+date: "Dec 2026"
+publishedAt: "2026-12-16"
+heroImage: ../assets/images/closed-laptop-hero.png
+heroImageAspect: "5/2"
+featured: true
+order: 1
+---
+
+import MDXLightboxImage from "../../components/MDXLightboxImage.astro";
+import {
+  closedLaptopHerdr,
+  closedLaptopTailscale,
+  closedLaptopTermius,
+} from "../assets/images";
+
+I was walking through Chandni Chowk when I got a new ticket. Instead of finding a place to open my laptop, I sent the task to my coding agent through my phone and kept walking. The agent was running on a VPS, and I could check on it from my phone.
+
+This article will break down my workflow.
+
+> **tldr:** my phone reaches the VPS over Tailscale and lands in a terminal session that Herdr keeps alive, where Pi, my coding agent, is running. I either open that terminal directly in Termius or send tasks through a Telegram bridge I built.
+
+## 1. An always-on workspace
+
+The foundation is a virtual machine that stays powered on. I use a 12 GB OVHcloud machine running Fedora 44. It costs me around ₹1,600, or $16, per month.
+
+The provider is not the important part. It could be a rented VM, an always-on computer at home, or even a Raspberry Pi for lighter work. What matters is that it has enough resources for your projects and agents, and that you can reach it remotely.
+
+My VPS has no graphical desktop. Everything runs in the terminal or through tools connected to it.
+
+## 2. Herdr keeps my agents running
+
+If I start an agent in a normal SSH session, I don't want a dropped connection to end my work. Tools like tmux and screen can keep terminal sessions alive. For my agent workflow, I use Herdr.
+
+Herdr lets me see the agents running on the machine, move between projects, and reconnect to work already in progress. I can disconnect and come back later without starting from scratch. It turns the VPS into a persistent workspace, rather than just a remote shell.
+
+<MDXLightboxImage src={closedLaptopHerdr} alt="My Kitty terminal running the Herdr TUI" />
+
+## 3. Tailscale connects my devices
+
+I use [Tailscale](https://tailscale.com) to connect my phone, laptop, VPS, TV, and tablet on a private network. That lets my devices reach each other without putting every service on the public internet.
+
+Which also means my agent can reach any of those devices. That's how I got my TV debloated.
+
+I connect to the VPS using Tailscale SSH. The machine has a stable name on my tailnet, so I can simply run `ssh fedora`.
+
+<MDXLightboxImage src={closedLaptopTailscale} alt="My Tailscale console" />
+
+I also close port 22 on the public interface. For web apps running on the VPS, `tailscale serve` can make them available within the tailnet. For a quick public demo, `tailscale funnel` can provide a public HTTPS URL.
+
+Tailscale is more than a way to SSH from my phone. It is the network tying the workspace together.
+
+## 4. Pi
+
+pi pi pi pi pi. How can I forget this. The harness holding everything together.
+
+It's minimal, extensible, doesn't fuck with my tokens and limits. Check it out at [pi.dev](https://pi.dev).
+
+Btw, I maintain my own fork of Pi [here](https://github.com/atharva-again/pi).
+
+## 5. Connecting from my phone
+
+This is prolly the part why you are here.
+
+I have two ways to connect to the setup, and I use either depending on my mood.
+
+### Termius
+
+Termius is an ssh client. You can also use Termux, which is more a terminal. I add the private IP of my VPS to Termius, complete tailscale auth, and have access to my VPS's terminal. I can do anything from the phone which I can do from my laptop.
+
+<MDXLightboxImage src={closedLaptopTermius} alt="Termius on my phone" />
+
+### Telegram
+
+I built a telegram bridge for Pi using JSON RPC. I use this when I don't care about what the model is thinking and just get shit done. But it is limited in capability to what I can directly do vs Termius, but I can ask the agent to do anything so no worries.
+
+That's the whole setup. The laptop stays closed, the agent keeps running on the VPS, and I keep walking.
