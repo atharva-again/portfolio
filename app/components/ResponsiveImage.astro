@@ -95,6 +95,15 @@ const optimized = asset
 		object-fit: contain;
 	}
 
+	.image-aspect-wide {
+		aspect-ratio: 5 / 2;
+	}
+
+	.image-crop-wide > img {
+		object-fit: cover;
+		object-position: 65% 50%;
+	}
+
 	.image-loading-skeleton {
 		position: absolute;
 		inset: 0;

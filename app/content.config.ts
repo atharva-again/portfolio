@@ -2,7 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-const imageAspect = z.enum(["3/2", "16/9"]).optional();
+const imageAspect = z.enum(["3/2", "16/9", "5/2"]).optional();
 const link = z.object({
 	type: z.enum(["repo", "demo", "docs", "medium", "huggingface", "pypi"]),
 	url: z.url(),

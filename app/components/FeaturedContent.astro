@@ -1,6 +1,6 @@
 ---
 import { getEntryHref, linkTarget, type ContentEntry } from "../lib/content";
-import { imageAspectClass } from "../lib/image";
+import { thumbnailAspectClass } from "../lib/image";
 import ResponsiveImage from "./ResponsiveImage.astro";
 
 type Props = {
@@ -17,7 +17,7 @@ const { entries } = Astro.props;
 			{...linkTarget(getEntryHref(entry))}
 			class="featured-item"
 		>
-			<div class:list={["featured-image", imageAspectClass(entry.data.heroImageAspect)]}>
+			<div class:list={["featured-image", thumbnailAspectClass(entry.data.heroImageAspect)]}>
 				<ResponsiveImage
 					src={entry.data.heroImage}
 					alt={entry.data.title}

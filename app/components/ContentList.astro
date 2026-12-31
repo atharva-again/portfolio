@@ -1,6 +1,6 @@
 ---
 import { getEntryHref, linkTarget, type ContentEntry } from "../lib/content";
-import { imageAspectClass } from "../lib/image";
+import { thumbnailAspectClass } from "../lib/image";
 import ContentLinks from "./ContentLinks.astro";
 import ResponsiveImage from "./ResponsiveImage.astro";
 
@@ -29,7 +29,7 @@ const items = Astro.props.entries.map((entry) => ({
 						tabindex="-1"
 						aria-hidden="true"
 					>
-						<div class:list={["content-item-image", imageAspectClass(item.heroImageAspect)]}>
+						<div class:list={["content-item-image", thumbnailAspectClass(item.heroImageAspect)]}>
 							<ResponsiveImage
 								src={item.heroImage}
 								alt={item.title}
