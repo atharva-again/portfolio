@@ -23,7 +23,6 @@ function setupInfoPanels() {
 			toggle.inert = !floatingNow;
 			toggle.setAttribute("aria-expanded", String(expanded));
 			toggle.setAttribute("aria-label", expanded ? "Hide info" : "Show info");
-			document.querySelector("[data-site-nav]")?.classList.toggle("is-obscured", expanded);
 			window.dispatchEvent(
 				new CustomEvent(expanded ? "infopanel:open" : "infopanel:close"),
 			);

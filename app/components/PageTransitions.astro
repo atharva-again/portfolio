@@ -1,0 +1,100 @@
+---
+import { DOCK_ITEMS } from "../lib/dock";
+
+const sections = DOCK_ITEMS.map(({ href }) => href);
+---
+
+<!-- Inline: the opt-in and listener must exist before the first render, or the browser skips the transition. -->
+<style is:inline>
+	@media (prefers-reduced-motion: no-preference) {
+		@view-transition {
+			navigation: auto;
+		}
+	}
+</style>
+<script is:inline define:vars={{ sections }}>
+	window.addEventListener("pagereveal", (event) => {
+		const activation = window.navigation?.activation;
+		if (!event.viewTransition || !activation?.from?.url || !activation.entry?.url) return;
+		const locate = (url) => {
+			const parts = new URL(url).pathname.split("/").filter(Boolean);
+			return { section: sections.indexOf(`/${parts[0] ?? ""}`), depth: parts.length };
+		};
+		const from = locate(activation.from.url);
+		const to = locate(activation.entry.url);
+		if (from.section < 0 || to.section < 0) return;
+		const delta = to.section - from.section || to.depth - from.depth;
+		if (delta) event.viewTransition.types.add(delta > 0 ? "forward" : "backward");
+	});
+</script>
+
+<style is:global>
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation-duration: 280ms;
+		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	html:active-view-transition-type(forward)::view-transition-old(root) {
+		animation-name: page-out-left;
+	}
+	html:active-view-transition-type(forward)::view-transition-new(root) {
+		animation-name: page-in-right;
+	}
+	html:active-view-transition-type(backward)::view-transition-old(root) {
+		animation-name: page-out-right;
+	}
+	html:active-view-transition-type(backward)::view-transition-new(root) {
+		animation-name: page-in-left;
+	}
+
+	/* The dock stays put: only its highlight travels between pages. */
+	::view-transition-group(dock-surface) {
+		border-radius: 999px;
+	}
+	::view-transition-old(dock-surface),
+	::view-transition-old(dock-highlight) {
+		display: none;
+	}
+	::view-transition-new(dock-surface),
+	::view-transition-new(dock-highlight) {
+		animation: none;
+	}
+	::view-transition-group(dock-highlight) {
+		animation-duration: 450ms;
+		animation-timing-function: cubic-bezier(0.3, 1.35, 0.5, 1);
+	}
+	html:active-view-transition-type(forward, backward)::view-transition-image-pair(dock-highlight) {
+		animation: dock-stretch 450ms ease-out;
+	}
+
+	@keyframes page-out-left {
+		to {
+			opacity: 0;
+			transform: translateX(-3rem);
+		}
+	}
+	@keyframes page-in-right {
+		from {
+			opacity: 0;
+			transform: translateX(3rem);
+		}
+	}
+	@keyframes page-out-right {
+		to {
+			opacity: 0;
+			transform: translateX(3rem);
+		}
+	}
+	@keyframes page-in-left {
+		from {
+			opacity: 0;
+			transform: translateX(-3rem);
+		}
+	}
+	@keyframes dock-stretch {
+		30% {
+			transform: scale(1.18, 0.9);
+		}
+	}
+</style>

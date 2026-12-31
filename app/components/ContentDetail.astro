@@ -87,7 +87,7 @@ const backLabel = isProject ? "Back to projects" : "Back to blogs";
 		width: 100%;
 		max-width: 72rem;
 		margin: auto;
-		padding: 6rem 1.5rem;
+		padding: var(--page-top) 1.5rem 6rem;
 	}
 
 	.detail-header {
@@ -126,7 +126,7 @@ const backLabel = isProject ? "Back to projects" : "Back to blogs";
 
 	.detail-sidebar {
 		position: sticky;
-		top: 6rem;
+		top: 2rem;
 		align-self: start;
 		grid-column: span 1;
 	}
@@ -171,7 +171,7 @@ const backLabel = isProject ? "Back to projects" : "Back to blogs";
 		letter-spacing: -0.025em;
 		line-height: 1.25;
 		overflow-wrap: anywhere;
-		scroll-margin-top: 6.25rem;
+		scroll-margin-top: 2rem;
 	}
 
 	.mdx-content h1 {

@@ -13,7 +13,7 @@
   width: 100%;
   max-width: 56rem;
   margin-inline: auto;
-  padding: 6rem 1.5rem;
+  padding: var(--page-top) 1.5rem 6rem;
 }
 
 .page-header {

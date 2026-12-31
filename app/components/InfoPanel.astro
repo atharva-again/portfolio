@@ -76,10 +76,12 @@ const { entry, headings, variant } = Astro.props;
 		.info-panel-floating {
 			position: fixed;
 			right: 2rem;
-			bottom: 2.5rem;
+			bottom: var(--dock-clearance);
 			left: 2rem;
 			z-index: 40;
+			max-height: calc(100dvh - var(--dock-clearance) - 1rem);
 			padding: 1rem;
+			overflow-y: auto;
 			box-shadow: 0 25px 50px rgb(0 0 0 / 25%);
 			opacity: 0;
 			pointer-events: none;
