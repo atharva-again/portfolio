@@ -44,6 +44,7 @@ export { default as sendkit } from "./sendkit.png";
 export { default as samvaad1 } from "./samvaad-1.png";
 export { default as samvaad2 } from "./samvaad-2.png";
 export { default as samvaadHero } from "./samvaad-hero.png";
+export { default as spiritualPodcast } from "./spiritual-podcast.png";
 export { default as tmb1 } from "./tmb-1.png";
 export { default as tmb2 } from "./tmb-2.png";
 export { default as tmb3 } from "./tmb-3.png";
