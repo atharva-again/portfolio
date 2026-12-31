@@ -29,10 +29,19 @@ const resolved = resolvePageMetadata(metadata);
 		{resolved.canonical && <link rel="canonical" href={resolved.canonical} />}
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+		{/* Only code and the footer art use this font, so it must not hold up the page. */}
 		<link
 			href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
 			rel="stylesheet"
+			media="print"
+			onload="this.media='all'"
 		/>
+		<noscript>
+			<link
+				href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
+				rel="stylesheet"
+			/>
+		</noscript>
 	</head>
 	<body>
 		<Navbar />
