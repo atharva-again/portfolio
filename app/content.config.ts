@@ -33,7 +33,7 @@ const projects = defineCollection({
 			year: z.string(),
 			heroImage: image(),
 			heroImageAspect: imageAspect,
-			links: z.array(link).optional(),
+			links: z.tuple([link], link),
 			status: z.enum(["active", "archived"]),
 			featured: z.boolean(),
 			order: z.number().int().positive(),

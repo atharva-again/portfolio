@@ -1,7 +1,7 @@
 import { getImage } from "astro:assets";
 import { portfolioHero } from "../content/assets/images";
 import type { ImageSource } from "./image";
-import type { Blog, Project } from "./content";
+import type { Blog } from "./content";
 
 export const SITE_NAME = "Atharva Verma";
 export const SITE_URL = "https://atharvaverma.com";
@@ -29,16 +29,6 @@ export function getBlogMetadata(blog: Blog): PageMetadata {
     description: blog.data.description,
     image: blog.data.heroImage,
     openGraphType: "article",
-  };
-}
-
-export function getProjectMetadata(project: Project): PageMetadata {
-  return {
-    path: `/projects/${project.id}`,
-    title: `${project.data.title} — Projects • ${SITE_NAME}`,
-    description: project.data.description,
-    image: project.data.heroImage,
-    openGraphType: "website",
   };
 }
 

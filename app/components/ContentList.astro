@@ -1,6 +1,7 @@
 ---
-import type { ContentEntry } from "../lib/content";
+import { getEntryHref, linkTarget, type ContentEntry } from "../lib/content";
 import { imageAspectClass } from "../lib/image";
+import ContentLinks from "./ContentLinks.astro";
 import ResponsiveImage from "./ResponsiveImage.astro";
 
 type Props = {
@@ -9,8 +10,10 @@ type Props = {
 
 const items = Astro.props.entries.map((entry) => ({
 	...entry.data,
-	href: `/${entry.collection}/${entry.id}`,
+	href: getEntryHref(entry),
 	date: entry.collection === "projects" ? entry.data.year : entry.data.date,
+	// Blog links live on the post itself.
+	links: entry.collection === "projects" ? entry.data.links : [],
 }));
 ---
 
@@ -21,6 +24,7 @@ const items = Astro.props.entries.map((entry) => ({
 				<div class="content-item-layout">
 					<a
 						href={item.href}
+						{...linkTarget(item.href)}
 						class="content-item-image-link"
 						tabindex="-1"
 						aria-hidden="true"
@@ -38,7 +42,7 @@ const items = Astro.props.entries.map((entry) => ({
 						</div>
 					</a>
 					<div class="content-item-copy">
-						<a href={item.href} class="content-item-link">
+						<a href={item.href} {...linkTarget(item.href)} class="content-item-link">
 							<div class="content-item-heading">
 								<div>
 									<h3 class="content-item-title">{item.title}</h3>
@@ -47,6 +51,11 @@ const items = Astro.props.entries.map((entry) => ({
 								<time class="content-item-date">{item.date}</time>
 							</div>
 						</a>
+						{item.links.length > 0 && (
+							<div class="content-item-links">
+								<ContentLinks links={item.links} label={item.title} />
+							</div>
+						)}
 					</div>
 				</div>
 			</article>
@@ -122,6 +131,11 @@ const items = Astro.props.entries.map((entry) => ({
 		font-size: 0.875rem;
 		line-height: 1.428571;
 		white-space: nowrap;
+	}
+
+	.content-item-links {
+		--content-link-size: 1.125rem;
+		margin-top: 0.75rem;
 	}
 
 	@media (max-width: 767px) {

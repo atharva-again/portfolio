@@ -1,29 +1,26 @@
 ---
-import type { ContentEntry, Heading } from "../lib/content";
+import type { Blog, Heading } from "../lib/content";
 import { imageAspectClass } from "../lib/image";
 import ImageLightbox from "./ImageLightbox.astro";
 import InfoPanel from "./InfoPanel.astro";
 import ResponsiveImage from "./ResponsiveImage.astro";
 
 type Props = {
-	entry: ContentEntry;
+	entry: Blog;
 	headings: Heading[];
 };
 
 const { entry, headings } = Astro.props;
-const isProject = entry.collection === "projects";
 const title = entry.data.title;
-const backHref = isProject ? "/projects" : "/blogs";
-const backLabel = isProject ? "Back to projects" : "Back to blogs";
 ---
 
 <main class="page-main">
 	<div class="detail-container">
 		<header class="detail-header">
 			<a
-				href={backHref}
+				href="/blogs"
 				class="back-link"
-			>← {backLabel}</a>
+			>← Back to blogs</a>
 			<h1 class="detail-title">
 				{title}
 			</h1>
