@@ -14,6 +14,11 @@ export const DOCK_ITEMS = [
 		label: "Blogs",
 		icon: "M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z",
 	},
+	{
+		href: "/photos",
+		label: "Photos",
+		icon: "M4 7h3.5L9 4.5h6L16.5 7H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM12 9.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z",
+	},
 ] as const;
 
 /** Index of the dock item whose section contains `path`, or -1. */
