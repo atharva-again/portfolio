@@ -7,10 +7,9 @@ type Props = {
 };
 
 const { entry, headings } = Astro.props;
-const { tags, links = [] } = entry.data;
+const { links = [] } = entry.data;
 const isProject = entry.collection === "projects";
 const year = isProject ? entry.data.year : entry.data.date;
-const listingPath = isProject ? "/projects" : "/blogs";
 ---
 
 <div class="info-section">
@@ -29,22 +28,6 @@ const listingPath = isProject ? "/projects" : "/blogs";
 		)}
 	</div>
 </div>
-
-{tags.length > 0 && (
-	<div class="info-section">
-		<h3 class="info-section-title">{isProject ? "Tech Stack" : "Tags"}</h3>
-		<div class="info-tags">
-			{tags.map((tag) => (
-				<a
-					href={`${listingPath}?tags=${encodeURIComponent(tag)}`}
-					class="info-tag"
-				>
-					{tag}
-				</a>
-			))}
-		</div>
-	</div>
-)}
 
 {links.length > 0 && (
 	<div class="info-section">
@@ -157,30 +140,6 @@ const listingPath = isProject ? "/projects" : "/blogs";
 		text-transform: capitalize;
 	}
 
-	.info-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-	}
-
-	.info-tag {
-		display: inline-block;
-		padding: 0.25rem 0.75rem;
-		border-radius: 999px;
-		background: #e4e4e7;
-		color: #27272a;
-		font-size: 0.875rem;
-		font-weight: 500;
-		line-height: 1.428571;
-		transition:
-			background-color 150ms ease,
-			color 150ms ease;
-	}
-
-	.info-tag:hover {
-		background: #d4d4d8;
-	}
-
 	.info-links {
 		display: flex;
 		flex-wrap: wrap;
@@ -268,16 +227,6 @@ const listingPath = isProject ? "/projects" : "/blogs";
 		.info-section-title,
 		.toc-title {
 			color: #a1a1aa;
-		}
-
-		.info-tag {
-			background: #27272a;
-			color: #e4e4e7;
-		}
-
-		.info-tag:hover {
-			background: #3f3f46;
-			color: #f4f4f5;
 		}
 	}
 </style>

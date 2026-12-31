@@ -1,0 +1,149 @@
+---
+import type { ContentEntry } from "../lib/content";
+import { imageAspectClass } from "../lib/image";
+import ResponsiveImage from "./ResponsiveImage.astro";
+
+type Props = {
+	entries: ContentEntry[];
+};
+
+const items = Astro.props.entries.map((entry) => ({
+	...entry.data,
+	href: `/${entry.collection}/${entry.id}`,
+	date: entry.collection === "projects" ? entry.data.year : entry.data.date,
+}));
+---
+
+<div class="content-list">
+	{
+		items.map((item, index) => (
+			<article class="content-item">
+				<div class="content-item-layout">
+					<a
+						href={item.href}
+						class="content-item-image-link"
+						tabindex="-1"
+						aria-hidden="true"
+					>
+						<div class:list={["content-item-image", imageAspectClass(item.heroImageAspect)]}>
+							<ResponsiveImage
+								src={item.heroImage}
+								alt={item.title}
+								fill
+								loadingIndicator
+								priority={index === 0}
+								sizes="(min-width: 768px) 10rem, 100vw"
+								class="image-contain"
+							/>
+						</div>
+					</a>
+					<div class="content-item-copy">
+						<a href={item.href} class="content-item-link">
+							<div class="content-item-heading">
+								<div>
+									<h3 class="content-item-title">{item.title}</h3>
+									<p class="content-item-description">{item.description}</p>
+								</div>
+								<time class="content-item-date">{item.date}</time>
+							</div>
+						</a>
+					</div>
+				</div>
+			</article>
+		))
+	}
+</div>
+
+<style>
+	.content-list {
+		display: grid;
+		gap: 2rem;
+	}
+
+	.content-item-layout {
+		display: flex;
+		gap: 1rem;
+	}
+
+	.content-item-image-link {
+		display: block;
+		width: 10rem;
+		flex: none;
+	}
+
+	.content-item-link {
+		display: block;
+	}
+
+	.content-item {
+		min-width: 0;
+	}
+
+	.content-item-image {
+		position: relative;
+		overflow: hidden;
+		border-radius: 0.5rem;
+	}
+
+	.content-item-copy {
+		min-width: 0;
+		flex: 1;
+	}
+
+	.content-item-heading {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.content-item-title {
+		margin: 0;
+		font-size: 1.125rem;
+		font-weight: 500;
+		line-height: 1.555556;
+		transition: color 160ms ease;
+	}
+
+	.content-item-link:hover .content-item-title {
+		color: var(--hover-muted);
+	}
+
+	.content-item-description {
+		margin: 0.5rem 0 0;
+		color: var(--muted);
+		line-height: 1.5;
+	}
+
+	.content-item-date {
+		flex: none;
+		margin-top: 0.2rem;
+		color: var(--subtle);
+		font-size: 0.875rem;
+		line-height: 1.428571;
+		white-space: nowrap;
+	}
+
+	@media (max-width: 767px) {
+		.content-item-layout {
+			flex-direction: column;
+		}
+
+		.content-item-image-link {
+			width: 100%;
+		}
+
+		.content-item-image {
+			width: 100%;
+		}
+
+		.content-item-heading {
+			flex-direction: column;
+			gap: 0.35rem;
+		}
+
+		.content-item-date {
+			margin: 0;
+		}
+	}
+</style>
