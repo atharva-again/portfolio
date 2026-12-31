@@ -1,14 +1,17 @@
+import { getImage } from "astro:assets";
 import { portfolioHero } from "../content/assets/images";
-import { imageSource, type ImageSource } from "./image";
+import type { ImageSource } from "./image";
 import type { Blog, Project } from "./content";
 
 export const SITE_NAME = "Atharva Verma";
 export const SITE_URL = "https://atharvaverma.com";
 
-export const DEFAULT_SOCIAL_IMAGE = {
-  url: imageSource(portfolioHero),
-  alt: "Atharva Verma's portfolio",
-};
+/** Link previews don't need the full original, and some apps skip large ones. */
+async function socialImageUrl(source: ImageSource): Promise<string> {
+  if (typeof source === "string") return source;
+  const width = Math.min(source.width, 1200);
+  return (await getImage({ src: source, width, format: "jpeg", quality: 80 })).src;
+}
 
 export type PageMetadata = {
   path: string;
@@ -52,9 +55,9 @@ type ResolvedPageMetadata = {
 };
 
 /** Shared metadata policy for all statically generated pages. */
-export function resolvePageMetadata(page: PageMetadata): ResolvedPageMetadata {
+export async function resolvePageMetadata(page: PageMetadata): Promise<ResolvedPageMetadata> {
   const canonical = page.noindex ? undefined : new URL(page.path, SITE_URL).href;
-  const image = new URL(imageSource(page.image ?? DEFAULT_SOCIAL_IMAGE.url), SITE_URL).href;
+  const image = new URL(await socialImageUrl(page.image ?? portfolioHero), SITE_URL).href;
 
   return {
     title: page.title,

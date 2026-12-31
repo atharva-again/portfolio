@@ -11,7 +11,7 @@ type Props = {
 };
 
 const { metadata } = Astro.props;
-const resolved = resolvePageMetadata(metadata);
+const resolved = await resolvePageMetadata(metadata);
 ---
 
 <!doctype html>
